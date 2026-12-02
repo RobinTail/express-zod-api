@@ -16,6 +16,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
     - name: Validate OpenAPI definition
-      uses: swaggerexpert/apidom-validate@v1
+      uses: asyncapi/cli@v6.3.1
       with:
-        definition-file: example/example.documentation.yaml
+        command: validate
+        filepath: example/example.documentation.yaml
