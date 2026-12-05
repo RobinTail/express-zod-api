@@ -149,7 +149,6 @@ export const makeInterfaceProp = (
     hasUndefined
       ? makeUnion([propType, ensureTypeNode(ts.SyntaxKind.UndefinedKeyword)])
       : propType,
-    f.createKeywordExpression(ts.SyntaxKind.NullKeyword), // placeholder initializer, weird tsgo requirement
   );
   const jsdoc = R.reject(R.isNil, [
     isDeprecated ? "@deprecated" : undefined,
