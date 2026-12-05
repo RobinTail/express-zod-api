@@ -24,10 +24,7 @@ export default defineConfig({
     },
     neverBundle: [/tsgo/], // @todo: remove when listed in peer dependencies or imported as typescript
   },
-  dts: {
-    generator: "tsgo",
-    tsgo: { moduleUrl: import.meta.resolve("tsgo") },
-  },
+  dts: { generator: "tsgo" },
   define: {
     "import.meta.TSDOWN_SELF": `"${manifest.name}"`, // used by localsID
     "import.meta.TSDOWN_BUILD": `"v${manifest.version}"`, // @since v25.0.0 is pure ESM

@@ -1,13 +1,12 @@
-/* oxlint-disable allowed/dependencies -- experiment ⚠️*/
 import * as R from "ramda";
-import * as f from "tsgo/ast/factory";
-import * as ts from "tsgo/ast";
+import * as f from "typescript/ast/factory"; // oxlint-disable-line allowed/dependencies -- opt-in export
+import * as ts from "typescript/ast"; // oxlint-disable-line allowed/dependencies -- opt-in export
 import {
   API,
   type EmitContext,
   type PrintNodeOptions,
   type Printer,
-} from "tsgo/sync";
+} from "typescript/sync"; // oxlint-disable-line allowed/dependencies -- opt-in export
 
 export { f, ts, type PrintNodeOptions };
 
