@@ -13,14 +13,12 @@ import {
   type HandlingRules,
 } from "./schema-walker";
 import {
-  makeInterfacePropText,
   ensureTypeNode,
   f,
   makeInterfaceProp,
   makeLiteralType,
   makeUnion,
   ts,
-  customizations,
 } from "./typescript-api";
 import type { Producer, ZTSContext } from "./zts-helpers";
 import { findIdentified } from "./metadata";
@@ -93,28 +91,14 @@ const onObject: Producer = (obj: z.core.$ZodObject, { isResponse, next }) => {
       (isResponse ? value._zod.optout : value._zod.optin) !== undefined;
     const hasUndefined =
       isOptional && !(value instanceof z.core.$ZodExactOptional);
-    const typeNode = next(value);
-    const member = makeInterfaceProp(key, typeNode, {
+    return makeInterfaceProp(key, next(value), {
       isOptional,
       hasUndefined,
+      isDeprecated,
+      comment,
     });
-    customizations.set(
-      member,
-      makeInterfacePropText(key, typeNode, {
-        isOptional,
-        hasUndefined,
-        isDeprecated,
-        comment,
-      }),
-    );
-    return member;
   });
-  const typeNode = f.createTypeLiteralNode(members);
-  customizations.set(typeNode, (opts) => {
-    const propTexts = members.map((one) => customizations.get(one)?.(opts));
-    return propTexts.length ? `{\n${propTexts.join("\n")}\n}` : "{}";
-  });
-  return typeNode;
+  return f.createTypeLiteralNode(members);
 };
 
 const onArray: Producer = ({ _zod: { def } }: z.core.$ZodArray, { next }) =>
@@ -160,15 +144,7 @@ const intersect = R.tryCatch(
         return true;
       throw new Error("Has conflicting prop");
     }, members);
-    const typeNode = f.createTypeLiteralNode(uniqs);
-    const propFns = uniqs.map((m) => customizations.get(m));
-    if (propFns.every(Boolean)) {
-      customizations.set(typeNode, (opts) => {
-        const propTexts = propFns.map((fn) => fn!(opts));
-        return `{\n${propTexts.join("\n")}\n}`;
-      });
-    }
-    return typeNode;
+    return f.createTypeLiteralNode(uniqs);
   },
   (_err, nodes) => f.createIntersectionTypeNode(nodes),
 );

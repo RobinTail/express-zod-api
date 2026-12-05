@@ -2,7 +2,12 @@
 import * as R from "ramda";
 import * as f from "tsgo/ast/factory";
 import * as ts from "tsgo/ast";
-import { API, type PrintNodeOptions, type Printer } from "tsgo/sync";
+import {
+  API,
+  type EmitContext,
+  type PrintNodeOptions,
+  type Printer,
+} from "tsgo/sync";
 
 export { f, ts, type PrintNodeOptions };
 
@@ -96,30 +101,35 @@ export const makeUnion = (entries: ts.TypeNode[]) => {
 const isPrimitive = (node: ts.TypeNode): node is ts.KeywordTypeNode =>
   primitives.has(node.kind);
 
-/**
- * @internal this entity exists to enable JSDoc injection due to the missing addSyntheticLeadingComment in tsgo API
- * @todo remove if implemented in tsgo API
- * */
-export const customizations = new WeakMap<ts.Node, DeferredCode>();
+let printing: { printer: Printer; emitContext: EmitContext } | undefined;
 
-let printer: Printer | undefined;
-const getPrinter = () => new API().printer;
+const getPrinting = () => {
+  if (!printing) {
+    const printer = new API().printer;
+    printing = { printer, emitContext: printer.createEmitContext() };
+  }
+  return printing;
+};
 
-export const printNode = (node: ts.Node, opts?: PrintNodeOptions) =>
-  customizations.get(node)?.(opts) ??
-  (printer ??= getPrinter()).printNode(node, opts);
+const addJsDoc = <T extends ts.Node>(node: T, text: string) => {
+  getPrinting().emitContext.addSyntheticLeadingComment(
+    node,
+    ts.SyntaxKind.MultiLineCommentTrivia,
+    `* ${text.replaceAll("*/", "*\\/")} `,
+    true,
+    false,
+  );
+  return node;
+};
 
-const reindent = (text: string, offset: number): string =>
-  text
-    .split("\n")
-    .map((line, idx) =>
-      idx && line ? line.padStart(line.length + offset) : line,
-    )
-    .join("\n");
+export const printNode = (node: ts.Node, opts?: PrintNodeOptions) => {
+  const { printer, emitContext } = getPrinting();
+  return printer.printNode(node, { ...opts, emitContext });
+};
 
-export const makeInterfacePropText = (
-  key: string | number,
-  typeNode: ts.TypeNode,
+export const makeInterfaceProp = (
+  name: string | number,
+  value: Typeable,
   {
     isOptional,
     hasUndefined = isOptional,
@@ -131,38 +141,9 @@ export const makeInterfacePropText = (
     isDeprecated?: boolean;
     comment?: string;
   } = {},
-): DeferredCode => {
-  const opt = isOptional ? "?" : "";
-  const undef = hasUndefined ? " | undefined" : "";
-  const parts = [
-    isDeprecated && "@deprecated",
-    comment?.replaceAll("*/", "*\\/"),
-  ].filter(Boolean);
-  const jsdoc = parts.length ? `    /** ${parts.join(" ")} */\n` : "";
-  return (opts) => {
-    const keyText = printNode(makePropertyIdentifier(key), opts);
-    const rawTypeText =
-      customizations.get(typeNode)?.(opts) ?? printNode(typeNode, opts);
-    const typeText = rawTypeText.includes("\n")
-      ? reindent(rawTypeText, 4)
-      : rawTypeText;
-    return `${jsdoc}    ${keyText}${opt}: ${typeText}${undef};`;
-  };
-};
-
-export const makeInterfaceProp = (
-  name: string | number,
-  value: Typeable,
-  {
-    isOptional,
-    hasUndefined = isOptional,
-  }: {
-    isOptional?: boolean;
-    hasUndefined?: boolean;
-  } = {},
 ) => {
   const propType = ensureTypeNode(value);
-  return f.createPropertySignatureDeclaration(
+  const node = f.createPropertySignatureDeclaration(
     undefined,
     makePropertyIdentifier(name),
     isOptional ? f.createToken(ts.SyntaxKind.QuestionToken) : undefined,
@@ -171,6 +152,11 @@ export const makeInterfaceProp = (
       : propType,
     f.createKeywordExpression(ts.SyntaxKind.NullKeyword), // placeholder initializer, weird tsgo requirement
   );
+  const jsdoc = R.reject(R.isNil, [
+    isDeprecated ? "@deprecated" : undefined,
+    comment,
+  ]);
+  return jsdoc.length ? addJsDoc(node, jsdoc.join(" ")) : node;
 };
 
 export const makeLiteralType = (subj: Parameters<typeof literally>[0]) =>
