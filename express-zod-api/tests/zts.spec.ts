@@ -398,6 +398,9 @@ describe("zod-to-ts", () => {
       z.templateLiteral([]),
       z.templateLiteral(["head", undefined]),
       z.templateLiteral(["head", 0]),
+      z.templateLiteral(["a${b", z.number(), "c"]),
+      z.templateLiteral([z.number(), "a`b"]),
+      z.templateLiteral(["a\\b", z.string(), "c\nd"]),
     ])("should produce the correct typescript %#", (schema) => {
       expect(printNode(zodToTs(schema, { ctx }))).toMatchSnapshot();
     });

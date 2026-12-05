@@ -47,6 +47,8 @@ const onLiteral: Producer = ({ _zod: { def } }: z.core.$ZodLiteral) => {
   return values.length === 1 ? values[0]! : makeUnion(values);
 };
 
+const emptyRawText = ""; // TS7 made rawText argument mandatory, but the printer escapes the cooked text when it's empty
+
 const onTemplateLiteral: Producer = (
   { _zod: { def } }: z.core.$ZodTemplateLiteral,
   { next },
@@ -64,7 +66,7 @@ const onTemplateLiteral: Producer = (
     return text;
   };
   const headText = readText();
-  const head = f.createTemplateHead(headText, headText, ts.TokenFlags.None);
+  const head = f.createTemplateHead(headText, emptyRawText, ts.TokenFlags.None);
   const spans: ts.TemplateLiteralTypeSpan[] = [];
   while (idx < parts.length) {
     const schema = next(parts[idx++] as z.core.$ZodType);
@@ -73,7 +75,7 @@ const onTemplateLiteral: Producer = (
       idx < parts.length ? f.createTemplateMiddle : f.createTemplateTail;
     const span = f.createTemplateLiteralTypeSpan(
       schema,
-      textWrapper(text, text, ts.TokenFlags.None),
+      textWrapper(text, emptyRawText, ts.TokenFlags.None),
     );
     spans.push(span);
   }
