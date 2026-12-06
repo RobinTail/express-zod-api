@@ -16,10 +16,7 @@ export default defineConfig({
   minify: true,
   attw: { profile: "esm-only", level: "error" },
   inputOptions: { experimental: { attachDebugInfo: "none" } },
-  dts: {
-    generator: "tsgo",
-    tsgo: { moduleUrl: import.meta.resolve("tsgo") },
-  },
+  dts: { generator: "tsgo" },
   define: {
     "import.meta.TSDOWN_SELF": `"${manifest.name}"`, // used by pluginFlag
   },
