@@ -155,19 +155,6 @@ export const defaultResultHandler = new ResultHandler({
   },
 });
 
-const legacyNegativeSchema = z.object({
-  status: z.literal("error"),
-  error: z.object({ message: z.string() }),
-});
-globalRegistry.add(legacyNegativeSchema, {
-  examples: [
-    {
-      status: "error",
-      error: { message: "Sample error message" },
-    },
-  ] satisfies z.output<typeof legacyNegativeSchema>[],
-});
-
 const arrayNegativeSchema = z.string();
 globalRegistry.add(arrayNegativeSchema, {
   examples: ["Sample error message"] satisfies z.output<
