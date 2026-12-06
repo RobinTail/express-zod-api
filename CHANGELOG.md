@@ -5,7 +5,7 @@
 ### v31.0.0
 
 - Removed `legacyResultHandler` and `legacyEndpointsFactory`:
-  - These entities were deprecated in v30 and used to be temporary solution to retain wrapped responses;
+  - These entities were deprecated in v30 and used to be a temporary solution to retain wrapped responses;
   - In case you still need them, copy their implementations from the source code of v30.
 
 ## Version 30
