@@ -24,6 +24,7 @@ catalogs:
   prod:
     "ramda": "^0.32.0"
   peer:
+    "typescript": "^7.1.1-rc" # todo use production ready version, most likely 7.1.1, sync with changelog
     "zod": "^4.5.4"
   dev:
     "@types/compression": "^1.8.1"

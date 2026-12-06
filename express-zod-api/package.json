@@ -71,7 +71,7 @@
     "express-fileupload": "^1.5.0",
     "express-rate-limit": "^7.5.1 || ^8.0.0",
     "http-errors": "^2.0.1",
-    "typescript": "^7.1.1-rc",
+    "typescript": "catalog:peer",
     "zod": "catalog:peer"
   },
   "peerDependenciesMeta": {
