@@ -8,6 +8,9 @@
   - TypeScript 6 is no longer supported by the Integration generator — this is a breaking change;
   - The `Integration::print()` options are changed according to the new TypeScript API;
   - The `brandHandling` option of the `Integration` constructor might require adjustments.
+- Removed `legacyResultHandler` and `legacyEndpointsFactory`:
+  - These entities were deprecated in v30 and used to be a temporary solution to retain wrapped responses;
+  - In case you still need them, copy their implementations from the source code of v30.
 
 ## Version 30
 
