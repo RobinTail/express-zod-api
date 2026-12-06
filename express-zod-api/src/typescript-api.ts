@@ -68,7 +68,9 @@ export const replaceRefs = (
       ts.isTypeReferenceNode(subject) && ts.isIdentifier(subject.typeName)
         ? replacer(subject.typeName.text)
         : undefined;
-    return name ? ensureTypeNode(name) : ts.visitEachChild(subject, visit);
+    if (name) return copyJsDoc(ensureTypeNode(name), subject);
+    const updated = ts.visitEachChild(subject, visit);
+    return updated === subject ? updated : copyJsDoc(updated, subject);
   };
   return ts.visitNode(node, visit) as ts.TypeNode;
 };
@@ -108,6 +110,14 @@ const getPrinting = () => {
     printing = { printer, emitContext: printer.createEmitContext() };
   }
   return printing;
+};
+
+/** @desc Copies the synthetic leading comments stored in the emit context to a cloned node */
+const copyJsDoc = <T extends ts.Node>(target: T, src: ts.Node) => {
+  const { emitContext } = getPrinting();
+  const comments = emitContext.getSyntheticLeadingComments(src);
+  if (comments) emitContext.setSyntheticLeadingComments(target, [...comments]);
+  return target;
 };
 
 const addJsDoc = <T extends ts.Node>(node: T, text: string) => {
