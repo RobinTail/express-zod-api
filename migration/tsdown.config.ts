@@ -15,10 +15,7 @@ export default defineConfig({
     neverBundle: true,
   },
   inputOptions: { experimental: { attachDebugInfo: "none" } },
-  dts: {
-    generator: "tsgo",
-    tsgo: { moduleUrl: import.meta.resolve("tsgo") },
-  },
+  dts: { generator: "tsgo" },
   attw: { profile: "esm-only", level: "error" },
   define: {
     "import.meta.TSDOWN_VERSION": `"${manifest.version}"`, // used by ruleName
