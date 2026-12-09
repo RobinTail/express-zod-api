@@ -25,7 +25,7 @@ catalogs:
     "ramda": "^0.32.0"
   peer:
     "typescript": "^7.1.1-rc" # todo use production ready version, most likely 7.1.1, sync with changelog
-    "zod": "^4.5.4"
+    "zod": "^4.6.6"
   dev:
     "@types/compression": "^1.8.1"
     "@types/express": "^5.0.6"
@@ -38,7 +38,7 @@ catalogs:
     "express-fileupload": "^1.5.2"
     "http-errors": "^2.0.1"
     "typescript": "npm:typescript@7.1.1-rc"
-    "zod": "^4.6.0"
+    "zod": "^4.6.6"
 overrides:
   "@scarf/scarf": "-"
   "lightningcss": "-"

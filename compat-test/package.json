@@ -13,6 +13,6 @@
     "express-zod-api": "workspace:*",
     "http-errors": "npm:http-errors@2.0.1",
     "typescript": "npm:typescript@7.1.1-rc",
-    "zod": "npm:zod@4.5.4"
+    "zod": "npm:zod@4.6.6"
   }
 }

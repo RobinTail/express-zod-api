@@ -218,7 +218,7 @@ catalogs:
       specifier: npm:typescript@7.1.1-rc
       version: 7.1.1-rc
     zod:
-      specifier: ^4.6.0
+      specifier: ^4.6.6
       version: 4.6.7
   prod:
     ramda:
@@ -303,8 +303,8 @@ importers:
         specifier: npm:typescript@7.1.1-rc
         version: 7.1.1-rc
       zod:
-        specifier: npm:zod@4.5.4
-        version: 4.5.4
+        specifier: npm:zod@4.6.6
+        version: 4.6.6
 
   esm-test:
     devDependencies:
@@ -1982,8 +1982,8 @@ packages:
       '@yuku-toolchain/wasm':
         optional: true
 
-  zod@4.5.4:
-    resolution: {integrity: sha512-sC95tT5iHHH9gtpj6A81kh+NEaRAUFN+qlUPDUbRfOMvNf5QCBqsb3WgvnpVtK5Y+4UfA6KqufotuTvMGiTlsA==}
+  zod@4.6.6:
+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
 
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
@@ -3193,6 +3193,6 @@ snapshots:
       '@yuku-toolchain/win32-arm64': 0.28.1
       '@yuku-toolchain/win32-x64': 0.28.1
 
-  zod@4.5.4: {}
+  zod@4.6.6: {}
 
   zod@4.6.7: {}
