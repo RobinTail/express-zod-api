@@ -10,7 +10,8 @@ packages:
 gitChecks: false
 engineStrict: true
 autoInstallPeers: false
-dedupePeers: true
+lockfile:
+  format: v13
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - eslint-plugin-allowed-dependencies # maintained by myself
