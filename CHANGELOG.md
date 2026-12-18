@@ -1,5 +1,19 @@
 # Changelog
 
+## Version 31
+
+### v31.0.0
+
+- Minimum supported TypeScript version is 7.1.2:
+  - TypeScript 6 is no longer supported by the Integration generator — this is a breaking change;
+  - The `Integration::print()` options are changed according to the new TypeScript API;
+  - The `brandHandling` option of the `Integration` constructor might require adjustments.
+- Minimum supposed Zod version is 4.6.6:
+  - This change is not a technical requirement, but it addresses a security issue for earlier Zod versions.
+- Removed `legacyResultHandler` and `legacyEndpointsFactory`:
+  - These entities were deprecated in v30 and used to be a temporary solution to retain wrapped responses;
+  - In case you still need them, copy their implementations from the source code of v30.
+
 ## Version 30
 
 ### v30.1.0
