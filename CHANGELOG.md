@@ -4,7 +4,7 @@
 
 ### v31.0.0
 
-- Minimum supported TypeScript version is 7.1.1:
+- Minimum supported TypeScript version is 7.1.2:
   - TypeScript 6 is no longer supported by the Integration generator — this is a breaking change;
   - The `Integration::print()` options are changed according to the new TypeScript API;
   - The `brandHandling` option of the `Integration` constructor might require adjustments.
