@@ -15,6 +15,8 @@ lockfile:
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - eslint-plugin-allowed-dependencies # maintained by myself
+  - "@typescript/*@7.1.2" # todo remove in a week
+  - typescript@7.1.2 # todo remove in a week
 publicHoistPattern:
   - "@types/qs" # used by index.ts, fixes TS2742 for attachRouting
   - "@types/express-serve-static-core" # used by index.ts, fixes TS2742 for attachRouting
@@ -36,7 +38,7 @@ catalogs:
     "express-fileupload": "^1.5.2"
     "http-errors": "^2.0.1"
     "typescript": "npm:@typescript/typescript6@^6.0.2"
-    "tsgo": "npm:typescript@7.1.1-rc" # @todo rm in https://github.com/RobinTail/express-zod-api/pull/3549
+    "tsgo": "npm:typescript@7.1.2" # @todo rm in https://github.com/RobinTail/express-zod-api/pull/3549
     "zod": "^4.6.0"
 overrides:
   "@scarf/scarf": "-"
