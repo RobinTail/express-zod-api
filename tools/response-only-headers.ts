@@ -3,6 +3,20 @@ export const responseOnlyHeaders: Record<
   string,
   { proof: string; reason: string }
 > = {
+  "aauth-access": {
+    proof: "https://openid.net/specs/aauth-protocol-1_0.html#aauth-access",
+    reason: "named response header in the title",
+  },
+  "aauth-budget": {
+    proof:
+      "https://openid.net/specs/aauth-budgets-1_0.html#aauth-budget-header",
+    reason: "named response header in the title",
+  },
+  "aauth-requirement": {
+    proof:
+      "https://openid.net/specs/aauth-protocol-1_0.html#requirement-responses",
+    reason: "quote: 'Servers use the AAuth-Requirement response header'",
+  },
   "accept-ch": {
     proof:
       "Client Hints specification (https://wicg.github.io/client-hints-infrastructure/): 'The Accept-CH response header field is used by the server to advertise which client hints it would like to receive.'",
