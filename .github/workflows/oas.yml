@@ -16,7 +16,6 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
     - name: Validate OpenAPI definition
-      # revert to swaggerexpert when https://github.com/swagger-api/apidom/issues/5326 fixed
-      uses: RobinTail/apidom-validate@v1
+      uses: swaggerexpert/apidom-validate@v1
       with:
         definition-file: example/example.documentation.yaml
