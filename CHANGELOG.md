@@ -16,6 +16,10 @@
 
 ## Version 30
 
+### v30.1.1
+
+- Added well-known header, recognized by Documentation generator: `aauth-capabilities`.
+
 ### v30.1.0
 
 - Featuring named aliases by the `Integration` generator:
