@@ -5,6 +5,11 @@
 ### v30.1.1
 
 - Added well-known header, recognized by Documentation generator: `aauth-capabilities`.
+- Fixed the Documentation generator to reference named schemas directly without creating alias components
+  holding only a `$ref`:
+  - Descriptions and examples of named schemas are preserved on parameters, with local overrides on `$ref`
+    siblings taking precedence;
+  - The issue was reported and fixed by [@jagreehal](https://github.com/jagreehal).
 
 ### v30.1.0
 

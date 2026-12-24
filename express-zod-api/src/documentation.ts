@@ -294,6 +294,7 @@ export class Documentation extends OpenApiBuilder {
         ...commons,
         getLocation,
         flatRequest,
+        resolve: this.resolve.bind(this),
         description: descriptions?.requestParameter?.({
           method,
           path,

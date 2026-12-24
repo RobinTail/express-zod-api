@@ -311,6 +311,17 @@ export const makeParamLocator = ({
   return { pathParams, getLocation, isQueryEnabled, isBodyEnabled };
 };
 
+const takeDescription = (
+  depicted: SchemaObjectValue | ReferenceObject,
+  resolved: SchemaObjectValue | ReferenceObject,
+  fallback: string,
+) => depicted.description || resolved.description || fallback;
+
+const takeExamples = (subject: SchemaObjectValue | ReferenceObject) =>
+  isSchemaObject(subject) && subject.examples?.length
+    ? subject.examples
+    : undefined;
+
 export const depictRequestParams = ({
   path,
   method,
@@ -318,12 +329,14 @@ export const depictRequestParams = ({
   makeRef,
   composition,
   getLocation,
+  resolve,
   description = `${method.toUpperCase()} ${path} Parameter`,
 }: ReqResCommons & {
   composition: "inline" | "components";
   description?: string;
   flatRequest: FlattenObjectSchema;
   getLocation: (name: string) => ParameterLocation | undefined;
+  resolve: <T extends SchemaObjectValue>(subject: T) => T;
 }) => {
   const depictedParams: ParameterObject[] = [];
   for (const [name, jsonSchema] of Object.entries(flatRequest.properties)) {
@@ -331,8 +344,9 @@ export const depictRequestParams = ({
     const location = getLocation(name);
     if (!location) continue;
     const depicted = asOAS(jsonSchema);
+    const resolved = resolve(depicted); // named schema is a reference by now
     const result =
-      composition === "components"
+      composition === "components" && isSchemaObject(depicted) // avoiding an alias
         ? makeRef(
             jsonSchema.id || JSON.stringify(jsonSchema),
             depicted,
@@ -344,15 +358,15 @@ export const depictRequestParams = ({
       in: location,
       deprecated: jsonSchema.deprecated,
       required: flatRequest.required?.includes(name) || location === "path", // issue #3600
-      description: depicted.description || description,
+      description: takeDescription(depicted, resolved, description),
       schema: result,
       examples: enumerateExamples(
-        isSchemaObject(depicted) && depicted.examples?.length
-          ? depicted.examples // own examples or from the flat:
-          : R.pluck(
-              name,
-              flatRequest.examples?.filter(R.both(isObject, R.has(name))) || [],
-            ),
+        takeExamples(depicted) ||
+          takeExamples(resolved) || // own examples or from the flat:
+          R.pluck(
+            name,
+            flatRequest.examples?.filter(R.both(isObject, R.has(name))) || [],
+          ),
       ),
     });
   }
@@ -513,7 +527,7 @@ export const depictResponse = ({
     delete response.examples; // moving them up
   }
   const schemaOrRef =
-    composition === "components"
+    composition === "components" && isSchemaObject(response) // avoiding an alias
       ? makeRef(schema, response, makeCleanId(description))
       : response;
   return {
@@ -678,7 +692,7 @@ export const depictBody = ({
   }
   const media: MediaTypeObject = {
     schema:
-      composition === "components"
+      composition === "components" && isSchemaObject(pure) // avoiding an alias
         ? makeRef(JSON.stringify(pure), pure, makeCleanId(description))
         : pure,
     examples: enumerateExamples(
