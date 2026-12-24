@@ -311,6 +311,11 @@ export const makeParamLocator = ({
   return { pathParams, getLocation, isQueryEnabled, isBodyEnabled };
 };
 
+const getExamples = (subject: SchemaObjectValue | ReferenceObject) =>
+  isSchemaObject(subject) && subject.examples?.length
+    ? subject.examples
+    : undefined;
+
 export const depictRequestParams = ({
   path,
   method,
@@ -333,7 +338,7 @@ export const depictRequestParams = ({
     const location = getLocation(name);
     if (!location) continue;
     const depicted = asOAS(jsonSchema);
-    const own = resolve(depicted); // named schema is a reference by now
+    const resolved = resolve(depicted); // named schema is a reference by now
     const result =
       composition === "components"
         ? makeRef(
@@ -347,15 +352,15 @@ export const depictRequestParams = ({
       in: location,
       deprecated: jsonSchema.deprecated,
       required: flatRequest.required?.includes(name) || location === "path", // issue #3600
-      description: own.description || description,
+      description: depicted.description || resolved.description || description,
       schema: result,
       examples: enumerateExamples(
-        isSchemaObject(own) && own.examples?.length
-          ? own.examples // own examples or from the flat:
-          : R.pluck(
-              name,
-              flatRequest.examples?.filter(R.both(isObject, R.has(name))) || [],
-            ),
+        getExamples(depicted) ||
+          getExamples(resolved) || // own examples or from the flat:
+          R.pluck(
+            name,
+            flatRequest.examples?.filter(R.both(isObject, R.has(name))) || [],
+          ),
       ),
     });
   }

@@ -21,7 +21,11 @@ import { z } from "zod";
 import { givePort } from "../../tools/ports";
 import * as R from "ramda";
 import { brandProperty } from "../src/metadata";
-import type { OpenAPIObject, ReferenceObject } from "openapi3-ts/oas32";
+import type {
+  OpenAPIObject,
+  OperationObject,
+  ReferenceObject,
+} from "openapi3-ts/oas32";
 
 describe("Documentation", () => {
   const sampleConfig = createConfig({
@@ -1854,57 +1858,102 @@ describe("Documentation", () => {
     });
   });
 
-  describe("Named schemas should be referenced directly, without alias components", () => {
-    const itemId = z.string().describe("The item id").meta({ id: "ItemId" });
+  describe("Issue #3847: named schemas should be referenced directly, without alias components", () => {
+    const itemId = z
+      .string()
+      .describe("The item id")
+      .meta({ id: "ItemId", examples: ["123"] });
     const handler = vi.fn();
-    const spec = new Documentation({
-      config: sampleConfig,
-      info: { title: "Named refs", version: "1.0.0" },
-      composition: "components",
-      routing: {
-        "get /items/:id": defaultEndpointsFactory.build({
-          input: z.object({ id: itemId }),
-          output: z.object({ name: z.string() }).meta({ id: "ItemOutput" }),
-          handler,
-        }),
-        "put /items/:id": defaultEndpointsFactory.buildVoid({
-          input: z.object({ id: itemId }),
-          handler,
-        }),
-        "post /items": defaultEndpointsFactory.buildVoid({
-          input: z.object({ name: z.string() }).meta({ id: "ItemInput" }),
-          handler,
-        }),
-      },
-    }).getSpec();
+    const routing: Routing = {
+      "get /items/:id": defaultEndpointsFactory.build({
+        input: z.object({ id: itemId }),
+        output: z.object({ name: z.string() }).meta({ id: "ItemOutput" }),
+        handler,
+      }),
+      "put /items/:id": defaultEndpointsFactory.buildVoid({
+        input: z.object({ id: itemId }),
+        handler,
+      }),
+      "post /items": defaultEndpointsFactory.buildVoid({
+        input: z.object({ name: z.string() }).meta({ id: "ItemInput" }),
+        handler,
+      }),
+    };
+    const responseSchema = (operation: OperationObject) =>
+      R.path(
+        ["responses", 200, "content", contentTypes.json, "schema"],
+        operation,
+      );
+    const bodySchema = (operation: OperationObject) =>
+      R.path(
+        ["requestBody", "content", contentTypes.json, "schema"],
+        operation,
+      );
 
-    test.each(["get", "put"] as const)(
-      "shared path param in %s operation",
-      (method) => {
-        expect(spec.paths!["/items/{id}"]![method]!.parameters).toEqual([
+    test.each(["components", "inline"] as const)(
+      "composition=%s: named schemas are referenced directly",
+      (composition) => {
+        const spec = new Documentation({
+          config: sampleConfig,
+          info: { title: "Named refs", version: "1.0.0" },
+          composition,
+          routing,
+        }).getSpec();
+        for (const method of ["get", "put", "head"] as const) {
+          expect(spec.paths!["/items/{id}"]![method]!.parameters).toEqual([
+            expect.objectContaining({
+              name: "id",
+              description: "The item id",
+              examples: { example1: { dataValue: "123" } },
+              schema: { $ref: "#/components/schemas/ItemId" },
+            }),
+          ]);
+        }
+        expect(responseSchema(spec.paths!["/items/{id}"]!.get!)).toEqual({
+          $ref: "#/components/schemas/ItemOutput",
+        });
+        expect(bodySchema(spec.paths!["/items"]!.post!)).toEqual({
+          $ref: "#/components/schemas/ItemInput",
+        });
+        expect(spec.components!.schemas).toEqual(
+          expect.objectContaining({
+            ItemId: expect.any(Object),
+            ItemInput: expect.any(Object),
+            ItemOutput: expect.any(Object),
+          }),
+        );
+        expect(
+          Object.values(spec.components!.schemas!).filter(R.has("$ref")),
+        ).toEqual([]);
+      },
+    );
+
+    test.each(["components", "inline"] as const)(
+      "composition=%s: local description on a named ref takes precedence",
+      (composition) => {
+        const spec = new Documentation({
+          config: sampleConfig,
+          info: { title: "Local override", version: "1.0.0" },
+          composition,
+          routing: {
+            "get /items/:id": defaultEndpointsFactory.buildVoid({
+              input: z.object({ id: itemId.describe("Local id") }),
+              handler,
+            }),
+          },
+        }).getSpec();
+        expect(spec.paths!["/items/{id}"]!.get!.parameters).toEqual([
           expect.objectContaining({
             name: "id",
-            description: "The item id",
-            schema: { $ref: "#/components/schemas/ItemId" },
+            description: "Local id",
+            schema: {
+              description: "Local id",
+              $ref: "#/components/schemas/ItemId",
+            },
           }),
         ]);
       },
     );
-
-    test("request body", () => {
-      expect(
-        R.path(
-          ["requestBody", "content", contentTypes.json, "schema"],
-          spec.paths!["/items"]!.post,
-        ),
-      ).toEqual({ $ref: "#/components/schemas/ItemInput" });
-    });
-
-    test("no aliases", () => {
-      expect(
-        Object.values(spec.components!.schemas!).filter(R.has("$ref")),
-      ).toEqual([]);
-    });
   });
 
   describe("::resolve()", () => {
