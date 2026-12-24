@@ -311,7 +311,7 @@ export const makeParamLocator = ({
   return { pathParams, getLocation, isQueryEnabled, isBodyEnabled };
 };
 
-const getExamples = (subject: SchemaObjectValue | ReferenceObject) =>
+const takeExamples = (subject: SchemaObjectValue | ReferenceObject) =>
   isSchemaObject(subject) && subject.examples?.length
     ? subject.examples
     : undefined;
@@ -355,8 +355,8 @@ export const depictRequestParams = ({
       description: depicted.description || resolved.description || description,
       schema: result,
       examples: enumerateExamples(
-        getExamples(depicted) ||
-          getExamples(resolved) || // own examples or from the flat:
+        takeExamples(depicted) ||
+          takeExamples(resolved) || // own examples or from the flat:
           R.pluck(
             name,
             flatRequest.examples?.filter(R.both(isObject, R.has(name))) || [],
