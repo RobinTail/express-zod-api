@@ -1954,6 +1954,40 @@ describe("Documentation", () => {
         ]);
       },
     );
+
+    test.each(["components", "inline"] as const)(
+      "composition=%s: derived named schema keeps its component and description",
+      (composition) => {
+        const base = z.string().describe("Base desc").meta({ id: "Base" });
+        const alias = base.describe("Alias desc").meta({ id: "Alias" });
+        const spec = new Documentation({
+          config: sampleConfig,
+          info: { title: "Derived named refs", version: "1.0.0" },
+          composition,
+          routing: {
+            "get /items": defaultEndpointsFactory.buildVoid({
+              input: z.object({ id: alias }),
+              handler,
+            }),
+          },
+        }).getSpec();
+        expect(spec.paths!["/items"]!.get!.parameters).toEqual([
+          expect.objectContaining({
+            name: "id",
+            schema: { $ref: "#/components/schemas/Alias" },
+          }),
+        ]);
+        expect(spec.components!.schemas!.Alias).toEqual({
+          type: "string",
+          description: "Alias desc",
+          $ref: "#/components/schemas/Base",
+        });
+        expect(spec.components!.schemas!.Base).toEqual({
+          type: "string",
+          description: "Base desc",
+        });
+      },
+    );
   });
 
   describe("::resolve()", () => {

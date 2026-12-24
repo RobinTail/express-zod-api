@@ -311,6 +311,12 @@ export const makeParamLocator = ({
   return { pathParams, getLocation, isQueryEnabled, isBodyEnabled };
 };
 
+const takeDescription = (
+  depicted: SchemaObjectValue | ReferenceObject,
+  resolved: SchemaObjectValue | ReferenceObject,
+  fallback: string,
+) => depicted.description || resolved.description || fallback;
+
 const takeExamples = (subject: SchemaObjectValue | ReferenceObject) =>
   isSchemaObject(subject) && subject.examples?.length
     ? subject.examples
@@ -340,7 +346,7 @@ export const depictRequestParams = ({
     const depicted = asOAS(jsonSchema);
     const resolved = resolve(depicted); // named schema is a reference by now
     const result =
-      composition === "components"
+      composition === "components" && isSchemaObject(depicted) // avoiding an alias
         ? makeRef(
             jsonSchema.id || JSON.stringify(jsonSchema),
             depicted,
@@ -352,7 +358,7 @@ export const depictRequestParams = ({
       in: location,
       deprecated: jsonSchema.deprecated,
       required: flatRequest.required?.includes(name) || location === "path", // issue #3600
-      description: depicted.description || resolved.description || description,
+      description: takeDescription(depicted, resolved, description),
       schema: result,
       examples: enumerateExamples(
         takeExamples(depicted) ||
@@ -521,7 +527,7 @@ export const depictResponse = ({
     delete response.examples; // moving them up
   }
   const schemaOrRef =
-    composition === "components"
+    composition === "components" && isSchemaObject(response) // avoiding an alias
       ? makeRef(schema, response, makeCleanId(description))
       : response;
   return {
@@ -686,7 +692,7 @@ export const depictBody = ({
   }
   const media: MediaTypeObject = {
     schema:
-      composition === "components"
+      composition === "components" && isSchemaObject(pure) // avoiding an alias
         ? makeRef(JSON.stringify(pure), pure, makeCleanId(description))
         : pure,
     examples: enumerateExamples(
