@@ -1,9 +1,9 @@
 name: OpenAPI validation
 on:
   push:
-    branches: [ master, v27, v28, v29 ]
+    branches: [ master, v28, v29, v30, make-v31 ]
   pull_request:
-    branches: [ master, v27, v28, v29 ]
+    branches: [ master, v28, v29, v30, make-v31 ]
 
 permissions:
   id-token: none

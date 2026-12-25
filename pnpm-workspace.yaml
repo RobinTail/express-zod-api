@@ -25,7 +25,8 @@ catalogs:
   prod:
     "ramda": "^0.32.0"
   peer:
-    "zod": "^4.5.4"
+    "typescript": "^7.1.2"
+    "zod": "^4.6.6"
   dev:
     "@types/compression": "^1.8.1"
     "@types/express": "^5.0.6"
@@ -37,9 +38,8 @@ catalogs:
     "express": "^5.2.1"
     "express-fileupload": "^1.5.2"
     "http-errors": "^2.0.1"
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
-    "tsgo": "npm:typescript@7.1.2" # @todo rm in https://github.com/RobinTail/express-zod-api/pull/3549
-    "zod": "^4.6.0"
+    "typescript": "npm:typescript@7.1.2"
+    "zod": "^4.6.6"
 overrides:
   "@scarf/scarf": "-"
   "lightningcss": "-"

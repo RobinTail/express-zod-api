@@ -51,7 +51,7 @@
   "devDependencies": {
     "@types/ramda": "catalog:dev",
     "camelize-ts": "catalog:dev",
-    "tsgo": "catalog:dev",
+    "typescript": "catalog:dev",
     "zod": "catalog:dev"
   },
   "keywords": [
