@@ -23,7 +23,7 @@ publicHoistPattern:
   - "zod" # used by tools/headers.ts
 catalogs:
   prod:
-    "ramda": "^0.32.0"
+    "ramda": "^0.33.0"
   peer:
     "zod": "^4.5.4"
   dev:
