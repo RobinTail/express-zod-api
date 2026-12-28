@@ -153,7 +153,8 @@ export class Documentation extends OpenApiBuilder {
     value: SchemaObjectValue | ReferenceObject,
     proposedName?: string,
   ): ReferenceObject {
-    if (isReferenceObject(value)) return value; // already named, avoiding an alias
+    if (isReferenceObject(value) && Object.keys(value).length === 1)
+      return value; // bare reference only, avoiding an alias while keeping own keywords intact
     let name = this.#references.get(key); // search in the cache by the given key
     if (!name) {
       let inc = proposedName ? 0 : 1;

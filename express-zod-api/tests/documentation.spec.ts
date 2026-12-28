@@ -1854,7 +1854,7 @@ describe("Documentation", () => {
     });
   });
 
-  describe("Named schemas should be referenced directly, without alias components", () => {
+  describe("Issue #3847: named schemas should be referenced directly, without alias components", () => {
     const itemId = z.string().describe("The item id").meta({ id: "ItemId" });
     const handler = vi.fn();
     const spec = new Documentation({
@@ -1900,10 +1900,73 @@ describe("Documentation", () => {
       ).toEqual({ $ref: "#/components/schemas/ItemInput" });
     });
 
+    test("positive response", () => {
+      expect(
+        R.path(
+          ["responses", 200, "content", contentTypes.json, "schema"],
+          spec.paths!["/items/{id}"]!.get,
+        ),
+      ).toEqual({ $ref: "#/components/schemas/ItemOutput" });
+    });
+
     test("no aliases", () => {
       expect(
         Object.values(spec.components!.schemas!).filter(R.has("$ref")),
       ).toEqual([]);
+    });
+
+    test("reference with own description and examples is not unwrapped", () => {
+      const local = new Documentation({
+        config: sampleConfig,
+        info: { title: "Local keywords", version: "1.0.0" },
+        composition: "components",
+        routing: {
+          "get /items": defaultEndpointsFactory.buildVoid({
+            input: z.object({
+              id: itemId.describe("Local desc").meta({ examples: ["456"] }),
+            }),
+            handler,
+          }),
+        },
+      }).getSpec();
+      const paramRef = R.path(
+        ["schema", "$ref"],
+        local.paths!["/items"]!.get!.parameters![0],
+      ) as string;
+      expect(paramRef).not.toBe("#/components/schemas/ItemId");
+      expect(local.components!.schemas![paramRef.split("/").pop()!]).toEqual({
+        type: "string",
+        description: "Local desc",
+        examples: ["456"],
+        $ref: "#/components/schemas/ItemId",
+      });
+    });
+
+    test("derived named schema keeps its own component and keywords", () => {
+      const base = z.string().describe("Base desc").meta({ id: "Base" });
+      const alias = base.describe("Alias desc").meta({ id: "Alias" });
+      const derived = new Documentation({
+        config: sampleConfig,
+        info: { title: "Derived named refs", version: "1.0.0" },
+        composition: "components",
+        routing: {
+          "get /items": defaultEndpointsFactory.buildVoid({
+            input: z.object({ id: alias }),
+            handler,
+          }),
+        },
+      }).getSpec();
+      expect(derived.components!.schemas!.Alias).toEqual({
+        type: "string",
+        description: "Alias desc",
+        $ref: "#/components/schemas/Base",
+      });
+      expect(derived.paths!["/items"]!.get!.parameters).toEqual([
+        expect.objectContaining({
+          name: "id",
+          schema: { $ref: "#/components/schemas/Alias" },
+        }),
+      ]);
     });
   });
 
