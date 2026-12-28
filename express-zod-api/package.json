@@ -1,7 +1,7 @@
 {
   "name": "express-zod-api",
   "version": "30.1.0",
-  "description": "A Typescript framework to help you get an API server up and running with I/O schema validation and custom middlewares in minutes.",
+  "description": "TypeScript framework for building an API server with I/O schema validation and custom middlewares in minutes.",
   "license": "MIT",
   "repository": {
     "type": "git",
