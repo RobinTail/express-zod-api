@@ -396,6 +396,13 @@ const fixReferences = (
         const actualName = entry.$ref.split("/").pop()!;
         const depiction = defs[actualName];
         if (depiction) {
+          if (
+            isReferenceObject(depiction) &&
+            !depiction.$ref.startsWith("#/components")
+          ) {
+            stack.push(depiction, entry); // resolving intermediate reference first
+            continue;
+          }
           const cacheKey = depiction.id || filterNaming(actualName);
           entry.$ref = ctx.makeRef(
             cacheKey || depiction, // avoiding serialization because changing $ref

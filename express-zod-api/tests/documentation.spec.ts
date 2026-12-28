@@ -1968,6 +1968,40 @@ describe("Documentation", () => {
         }),
       ]);
     });
+
+    test.each(["components", "inline"] as const)(
+      "composition=%s: root alias of a named schema has no unresolved references",
+      (composition) => {
+        const base = z.object({ id: z.string() }).meta({ id: "RootBase" });
+        const alias = base.meta({ id: "RootAlias" });
+        const docSpec = new Documentation({
+          config: sampleConfig,
+          info: { title: "Root alias", version: "1.0.0" },
+          composition,
+          routing: {
+            "post /items": defaultEndpointsFactory.build({
+              input: alias,
+              output: alias,
+              handler,
+            }),
+          },
+        }).getSpec();
+        const refs: string[] = [];
+        const visit = (node: unknown) => {
+          if (node && typeof node === "object") {
+            if ("$ref" in node && typeof node.$ref === "string")
+              refs.push(node.$ref);
+            Object.values(node).forEach(visit);
+          }
+        };
+        visit(docSpec);
+        expect(refs.length).toBeGreaterThan(0);
+        for (const ref of refs) {
+          expect(ref.startsWith("#/components/")).toBe(true);
+          expect(R.path(ref.split("/").slice(1), docSpec)).toBeDefined();
+        }
+      },
+    );
   });
 
   describe("::resolve()", () => {
