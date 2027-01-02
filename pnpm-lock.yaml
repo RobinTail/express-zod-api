@@ -227,7 +227,7 @@ snapshots:
 					"specifier": "^2.0.1",
 					"version": "2.0.1",
 				},
-				"typescript": "npm:typescript@7.1.2",
+				"typescript": "7.1.2",
 				"zod": {
 					"specifier": "^4.6.6",
 					"version": "4.6.7",
@@ -304,10 +304,7 @@ snapshots:
 		"cjs-test": {
 			"devDependencies": {
 				"express-zod-api": "workspace:*",
-				"typescript": {
-					"specifier": "catalog:dev",
-					"version": "7.1.2",
-				},
+				"typescript": "catalog:dev",
 				"zod": "catalog:dev",
 			},
 		},
@@ -360,10 +357,7 @@ snapshots:
 					"specifier": "^5.0.1",
 					"version": "5.0.1",
 				},
-				"typescript": {
-					"specifier": "catalog:dev",
-					"version": "7.1.2",
-				},
+				"typescript": "catalog:dev",
 				"zod": "catalog:dev",
 			},
 		},
@@ -437,10 +431,7 @@ snapshots:
 					"specifier": "^2.3.0",
 					"version": "2.3.0",
 				},
-				"typescript": {
-					"specifier": "catalog:dev",
-					"version": "7.1.2",
-				},
+				"typescript": "catalog:dev",
 				"undici": {
 					"specifier": "^8.2.0",
 					"version": "8.14.1",
@@ -454,10 +445,7 @@ snapshots:
 				"@types/express": "catalog:dev",
 				"@types/express-fileupload": "catalog:dev",
 				"express-zod-api": "workspace:*",
-				"typescript": {
-					"specifier": "catalog:dev",
-					"version": "7.1.2",
-				},
+				"typescript": "catalog:dev",
 				"zod": "catalog:dev",
 			},
 		},
@@ -471,10 +459,7 @@ snapshots:
 				},
 			},
 			"devDependencies": {
-				"typescript": {
-					"specifier": "catalog:dev",
-					"version": "7.1.2",
-				},
+				"typescript": "catalog:dev",
 			},
 		},
 
@@ -486,10 +471,7 @@ snapshots:
 			"devDependencies": {
 				"@types/ramda": "catalog:dev",
 				"camelize-ts": "catalog:dev",
-				"typescript": {
-					"specifier": "catalog:dev",
-					"version": "7.1.2",
-				},
+				"typescript": "catalog:dev",
 				"zod": "catalog:dev",
 			},
 		},
