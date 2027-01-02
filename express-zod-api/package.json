@@ -1,7 +1,7 @@
 {
   "name": "express-zod-api",
   "version": "30.1.0",
-  "description": "A Typescript framework to help you get an API server up and running with I/O schema validation and custom middlewares in minutes.",
+  "description": "TypeScript framework for building an API server with I/O schema validation and custom middlewares in minutes.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -129,7 +129,7 @@
     "express-fileupload": "catalog:dev",
     "express-rate-limit": "^8.5.2",
     "http-errors": "catalog:dev",
-    "node-forge": "^1.3.3",
+    "node-forge": "^1.4.5",
     "snakify-ts": "^2.3.0",
     "typescript": "catalog:dev",
     "undici": "^8.2.0",
