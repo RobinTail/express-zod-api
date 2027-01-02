@@ -4,6 +4,7 @@
 
 | Version | Code name     | Release |     Supported      |
 | ------: | :------------ | :------ | :----------------: |
+|  31.x.x | Dream         | 02.2027 | :white_check_mark: |
 |  30.x.x | Rita          | 11.2026 | :white_check_mark: |
 |  29.x.x | Angie         | 08.2026 | :white_check_mark: |
 |  28.x.x | Koko          | 05.2026 | :white_check_mark: |
