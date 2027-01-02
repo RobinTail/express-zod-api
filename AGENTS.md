@@ -232,9 +232,9 @@ literally(0);
 makeInterfaceProp("name", typeNode);
 
 // Avoid native factory calls:
-ts.factory.createIdentifier("User");
-ts.factory.createNumericLiteral(0);
-ts.factory.createPropertySignature();
+f.createIdentifier("User");
+f.createNumericLiteral("0", ts.TokenFlags.None);
+f.createPropertySignatureDeclaration(...);
 ```
 
 ### 14. Performance Priority

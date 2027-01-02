@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 8
+
+### v8.0.0
+
+- Supported Zod versions: `^4.6.6`.
+
 ## Version 7
 
 ### v7.0.0

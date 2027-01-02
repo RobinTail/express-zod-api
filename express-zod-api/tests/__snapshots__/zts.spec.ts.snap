@@ -331,3 +331,12 @@ exports[`zod-to-ts > z.templateLiteral() > should produce the correct typescript
 exports[`zod-to-ts > z.templateLiteral() > should produce the correct typescript 9 1`] = `""head""`;
 
 exports[`zod-to-ts > z.templateLiteral() > should produce the correct typescript 10 1`] = `""head0""`;
+
+exports[`zod-to-ts > z.templateLiteral() > should produce the correct typescript 11 1`] = `"\`a\\\${b\${number}c\`"`;
+
+exports[`zod-to-ts > z.templateLiteral() > should produce the correct typescript 12 1`] = `"\`\${number}a\\\`b\`"`;
+
+exports[`zod-to-ts > z.templateLiteral() > should produce the correct typescript 13 1`] = `
+"\`a\\\\b\${string}c
+d\`"
+`;

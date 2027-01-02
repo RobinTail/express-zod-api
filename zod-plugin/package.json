@@ -1,6 +1,6 @@
 {
   "name": "@express-zod-api/zod-plugin",
-  "version": "7.0.0",
+  "version": "8.0.0-beta.0",
   "license": "MIT",
   "description": "Zod plugin for express-zod-api",
   "sideEffects": true,
@@ -51,7 +51,7 @@
   "devDependencies": {
     "@types/ramda": "catalog:dev",
     "camelize-ts": "catalog:dev",
-    "tsgo": "catalog:dev",
+    "typescript": "catalog:dev",
     "zod": "catalog:dev"
   },
   "keywords": [

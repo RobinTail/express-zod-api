@@ -1324,7 +1324,8 @@ the `.xBrand()` method on Zod schema, preferably with a symbol argument for its 
 handling rule for multiple brands, use the exposed types `Depicter` and `Producer`.
 
 ```ts
-import ts from "typescript";
+import * as ts from "typescript/ast";
+import * as f from "typescript/ast/factory";
 import { z } from "zod";
 import { Documentation, type Depicter } from "express-zod-api/documentation";
 import { Integration, type Producer } from "express-zod-api/integration";
@@ -1343,7 +1344,7 @@ const ruleForDocs: Depicter = (
 const ruleForClient: Producer = (
   schema: typeof myBrandedSchema, // you should assign type yourself
   { next, isResponse }, // handle a nested schema using next()
-) => ts.factory.createKeywordTypeNode(ts.SyntaxKind.BooleanKeyword);
+) => f.createKeywordTypeNode(ts.SyntaxKind.BooleanKeyword);
 
 new Documentation({
   brandHandling: { [myBrand]: ruleForDocs },

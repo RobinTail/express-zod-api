@@ -74,24 +74,11 @@ exports[`Index Entrypoint > exports > ez should have certain value 1`] = `
 
 exports[`Index Entrypoint > exports > getMessageFromError should have certain value 1`] = `[Function]`;
 
-exports[`Index Entrypoint > exports > legacyEndpointsFactory should have certain value 1`] = `
-EndpointsFactory {
-  "middlewares": [],
-  "resultHandler": ResultHandler {},
-  "schema": undefined,
-  "statusCodes": Set {},
-  "use": [Function],
-}
-`;
-
-exports[`Index Entrypoint > exports > legacyResultHandler should have certain value 1`] = `ResultHandler {}`;
-
 exports[`Index Entrypoint > exports > should have certain entities exposed 1`] = `
 [
   "createConfig",
   "EndpointsFactory",
   "defaultEndpointsFactory",
-  "legacyEndpointsFactory",
   "arrayEndpointsFactory",
   "getMessageFromError",
   "ensureHttpError",
@@ -102,7 +89,6 @@ exports[`Index Entrypoint > exports > should have certain entities exposed 1`] =
   "createRateLimitMiddleware",
   "ResultHandler",
   "defaultResultHandler",
-  "legacyResultHandler",
   "arrayResultHandler",
   "createApiResponse",
   "ServeStatic",
